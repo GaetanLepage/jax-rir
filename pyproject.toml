@@ -1,0 +1,26 @@
+[project]
+name = "jax_rir"
+description = "Jax RIR: A Room Impulse Response simulator written in JAX"
+
+version = "0.0.1"
+authors = [
+    { name = "Gaétan Lepage", email = "gaetan.lepage@inria.fr" }
+]
+urls = { project = "https://gitlab.inria.fr/robotlearn/jax_rir" }
+license = { text = "GNU General Public License v3.0" }
+keywords = [ "machine learning" ]
+
+classifiers=[
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Software Development :: Libraries :: Python Modules"
+]
+
+dependencies = [
+]
