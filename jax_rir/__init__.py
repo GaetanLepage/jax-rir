@@ -3,6 +3,7 @@ from .sabine_estimation import (
     att2t_sabine_estimator
 )
 
-from .simuate_rir import (
+from .simulate_rir import (
     t2n,
+    simulate_rir
 )

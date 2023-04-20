@@ -83,9 +83,8 @@ t_max = jax_rir.att2t_sabine_estimator(
 
 # Number of image sources in each dimension
 nb_img = jax_rir.t2n(t_diff, room_sz)
-print(nb_img)
 
-RIRs = gpuRIR.simulateRIR(
+RIRs = jax_rir.simuate_rir(
     room_sz,
     beta,
     pos_src,

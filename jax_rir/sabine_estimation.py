@@ -6,6 +6,7 @@ from jax.scipy.optimize import minimize, OptimizeResults
 from . import utils
 
 
+@jax.jit
 def _compute_t60_error(
     x: jnp.ndarray,
     t_60: float,
@@ -50,15 +51,35 @@ def _compute_t60_error(
     return error
 
 
+@jax.jit
 def beta_sabine_estimation(
     room_size: utils.ArrayOrList,
     t_60: float,
     abs_weights: jnp.ndarray = jnp.repeat(1.0, 6)
 ) -> jnp.ndarray:
+    """
+    Estimation of the reflection coefficients needed to have the desired reverberation time.
+
+    Args:
+        room_size (list[float] or jax.numpy.ndarray):
+            Size of the room (in meters).
+        t_60 (float):
+            Reverberation time of the room (seconds to reach 60dB attenuation).
+        abs_weights (jax.numpy.ndarray):
+            Array of 6 elements, optional.
+            Absoprtion coefficient ratios of the walls (the default is [1.0]*6).
+
+    Returns:
+        estimated beta coeeficients (jax.numpy.ndarray):
+            ndarray with 6 elements.
+            Reflection coefficients of the walls as
+            $[beta_{x0}, beta_{x1}, beta_{y0}, beta_{y1}, beta_{z0}, beta_{z1}]$,
+            where $beta_{x0}$ is the coefficient of the wall parallel to the x axis closest
+            to the origin of coordinates system and $beta_{x1}$ the farthest.
+    """
 
     # Check provided arguments
     _room_size: jnp.ndarray = jnp.array(room_size)
-    utils.check_arg_room_size(room_size=_room_size)
 
     # abs_weights
     abs_weights = jnp.array(abs_weights)
@@ -81,6 +102,7 @@ def beta_sabine_estimation(
     return beta_estimation
 
 
+@jax.jit
 def att2t_sabine_estimator(
     att_db: float,
     t_60: float
