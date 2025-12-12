@@ -5,6 +5,9 @@ import jax.numpy as jnp
 from jax.experimental import checkify
 
 
+DEFAULT_SOUND_SPEED: float = 343.0
+
+
 class PolarPattern(Enum):
     OMNI = 0
     HOMNI = 1

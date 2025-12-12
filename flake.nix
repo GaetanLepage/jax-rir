@@ -13,8 +13,10 @@
         pip
         twine
 
-        jax
-        jaxlib
+        # matplotlib
+        #
+        # jax
+        # jaxlib
       ]);
   in {
     packages.${system} = {

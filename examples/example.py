@@ -4,8 +4,7 @@ Example for computing the RIR between several sources and receivers.
 """
 
 import jax.numpy as jnp
-# import numpy.matlib
-# import matplotlib.pyplot as plt
+import matplotlib.pyplot as plt
 from math import ceil
 
 import jax_rir
@@ -82,21 +81,25 @@ t_max = jax_rir.att2t_sabine_estimator(
 )
 
 # Number of image sources in each dimension
-nb_img = jax_rir.t2n(t_diff, room_sz)
+nb_img = jax_rir.t2n(
+    rirs_duration=t_diff,
+    room_size=room_sz
+)
 
-RIRs = jax_rir.simuate_rir(
+rirs: jnp.ndarray = jax_rir.simulate_rir(
     room_sz,
     beta,
     pos_src,
     pos_rcv,
-    nb_img,
-    Tmax,
-    fs,
-    Tdiff=t_diff,
-    orV_rcv=orV_rcv,
+    nb_img=nb_img,
+    t_max=t_max,
+    fs=fs,
+    t_diff=t_diff,
+    mic_ori=orV_rcv,
     mic_pattern=mic_pattern
 )
+print(rirs)
 
-t = jnp.arange(int(ceil(Tmax * fs))) / fs
-plt.plot(t, RIRs.reshape(nb_src * nb_rcv, -1).transpose())
-plt.show()
+t = jnp.arange(int(ceil(t_max * fs))) / fs
+# plt.plot(t, rirs.reshape(nb_src * nb_rcv, -1).transpose())
+# plt.show()
